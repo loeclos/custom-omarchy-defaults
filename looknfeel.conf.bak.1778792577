@@ -1,0 +1,68 @@
+# Change the default Omarchy look'n'feel
+
+# https://wiki.hyprland.org/Configuring/Variables/#general
+general {
+    # No gaps between windows or borders
+    gaps_in = 2
+    gaps_out = 3
+    border_size = 0
+    # Use master layout instead of dwindle
+    # layout = master
+}
+
+# https://wiki.hyprland.org/Configuring/Variables/#decoration
+decoration {
+    # Use round window corners
+    rounding = 10
+    rounding_power = 5
+    # inactive_opacity = 0.5
+}
+#
+# decoration:blur {
+#     enabled = true
+#     noise = 0.1
+#     size = 10
+# }
+#
+# # https://wiki.hypr.land/Configuring/Variables/#layout
+layout {
+    # Avoid overly wide single-window layouts on wide screens
+    # single_window_aspect_ratio = 1 1
+}
+
+#
+# animations {
+#     enabled = yes
+#
+#     # Define a smooth Bezier curve for the animation (optional but recommended)
+#     bezier = smoothOut, 0.9, 0.26, 0.09, 0.72
+#     bezier = smoothIn, 0.9, 0.26, 0.09, 0.72
+#
+#     # Keep default animations for moving windows and workspaces
+#     animation = windowsMove, 1, 4, default
+#     animation = workspaces, 1, 6, default
+#
+#
+#     }
+#
+animations {
+    bezier = fluent_decel, 0.05, 0.9, 0.1, 1.1
+
+    bezier = easeOutCirc, 0, 0.55, 0.45, 1
+    bezier = easeOutCubic, 0.33, 1, 0.68, 1
+    bezier = easeinoutsine, 0.37, 0, 0.63, 1
+
+	# Layers
+	# animation = layers, 1, 1.5, easeinoutsine, popin
+
+    # Workspaces
+    #animation = workspaces, 1, 3, fluent_decel, slidefade 30% # styles: slide, slidevert, fade, slidefade, slidefadevert
+    animation = workspaces, 1, 3, fluent_decel, slidefadevert 90% # styles: slide, slidevert, fade, slidefade, slidefadevert
+
+	animation = specialWorkspace, 1, 2, fluent_decel, slidefade 10%
+}
+
+# Because of https://github.com/hyprwm/Hyprland/pull/11490 we need to set our gestures explicitly
+gesture = 3, vertical, workspace
+
+layerrule = blur off, match:namespace resolve
